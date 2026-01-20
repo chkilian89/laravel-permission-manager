@@ -45,6 +45,24 @@ php artisan migrate
 
 ## Integração com Filament v3
 
+
+Acesse o painel Filament para gerenciar roles e permissões.
+
+## Filament como opcional
+
+Este pacote funciona normalmente sem o Filament. Os recursos administrativos (interface gráfica) só estarão disponíveis se você instalar o pacote `filament/filament`.
+
+- Se não quiser usar o Filament, basta ignorar a pasta `src/Filament/Resources`.
+- Se quiser usar o Filament, instale-o manualmente:
+
+```
+composer require filament/filament
+```
+
+Depois, registre os Resources conforme instruções abaixo.
+
+---
+
 No seu `PanelProvider` do Filament, registre os Resources:
 
 ```php
@@ -61,10 +79,6 @@ public function panel(Panel $panel): Panel
         ]);
 }
 ```
-
-Acesse o painel Filament para gerenciar roles e permissões.
-
----
 
 ## Licença
 
